@@ -1,46 +1,26 @@
 package Inventory.Management.System.Inventory.System.Service;
 
-import Inventory.Management.System.Inventory.System.Model.Product;
-import org.springframework.stereotype.Service;
-
-import java.util.ArrayList;
 import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import Inventory.Management.System.Inventory.System.Model.Product;
+import Inventory.Management.System.Inventory.System.Repository.ProductRepository;
 
 @Service
 public class InventoryService {
-    List<Product> productList = new ArrayList<>();
 
-    public void add_product(Product product) {
-        productList.add(product);
+    @Autowired
+    private ProductRepository repository;
+
+    public Product addProduct(Product product) {
+        return repository.save(product);
     }
 
-    public List<Product> get_product_list() {
-        return productList;
+    public List<Product> getProductList() {
+        return repository.findAll();
     }
 
-    public boolean updateQuantity(int id, int newquantity) {
-        for (Product item : productList) {
-            if (item.getId() == id) {
-                item.setQuantity(newquantity);
-                System.out.println("Product's Quantity Updated Successfully");
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public boolean updatePrice(int id, double newPrice) {
-        for (Product item : productList) {
-            if (item.getId() == id) {
-                item.setPrice(newPrice);
-                System.out.println("Product's Price Updated successfully");
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public boolean removeProduct(int id) {
-        return productList.removeIf(product -> product.getId()==id);
+    public void deleteProduct(String id) {
+        repository.deleteById(id);
     }
 }
